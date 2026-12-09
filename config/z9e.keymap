@@ -49,7 +49,7 @@
             bindings = <
                 &trans             &trans               &trans
                 &to 0              &kp LC(LEFT)         &kp LC(RIGHT)
-                &kp LCA(LEFT)      &kp LCA(KP_DOT)      &kp LCA(RIGHT)
+                &kp LC(LA(LEFT))   &kp LC(LA(KP_DOT))   &kp LC(LA(RIGHT))
                 &none
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
