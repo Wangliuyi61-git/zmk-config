@@ -1,0 +1,23 @@
+manifest:
+  defaults:
+    revision: v0.3.0
+
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+    - name: fgeck
+      url-base: https://github.com/fgeck
+
+  projects:
+    # ZMK v0.3.0 is built on Zephyr 3.5.0, which matches the firmware that
+    # shipped on this device (Zephyr 3.5.0, build dacab4875df7).
+    - name: zmk
+      remote: zmkfirmware
+      import: app/west.yml
+    # Layer status over USB HID raw reports (source of LayerPeek).
+    - name: zmk-feature-appcompanion
+      remote: fgeck
+      revision: main
+
+  self:
+    path: config

@@ -1,0 +1,57 @@
+/*
+ * z9e keyboard - keymap (read back from the device, 2026-12-09)
+ * MCU: nice!nano v2   Firmware: ZMK
+ * 3 layers, 10 positions (9 keys + 1 encoder press)
+ *
+ * Position index mapping:
+ *   index 0 1 2  -> row 1 (left, middle, right)
+ *   index 3 4 5  -> row 2
+ *   index 6 7 8  -> row 3
+ *   index 9      -> encoder press (top-left knob)
+ *
+ * The knob rotation on every layer is mapped to volume up/down.
+ * Change the sensor-bindings line of each layer if you want something else,
+ * e.g. <&inc_dec_kp PG_UP PG_DN> for scrolling.
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        base {
+            display-name = "Base";
+            bindings = <
+                &kp LC(C)          &kp LC(V)           &kp LC(X)
+                &to 1              &kp LC(T)           &kp LG(N1)
+                &kp LA(TAB)        &kp LG(DOWN)        &kp LC(S)
+                &kp LC(KP_NUM_1)
+            >;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+        };
+
+        office_1 {
+            display-name = "Office I";
+            bindings = <
+                &kp LC(L)          &kp LC(E)           &kp LC(R)
+                &to 2              &kp ENTER            &kp LC(N)
+                &mkp MB1           &kp LC(Z)            &mkp MB2
+                &kp LG(L)
+            >;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+        };
+
+        office_2 {
+            display-name = "Office II";
+            bindings = <
+                &trans             &trans               &trans
+                &to 0              &kp LC(LEFT)         &kp LC(RIGHT)
+                &kp LCA(LEFT)      &kp LCA(KP_NUM_DOT)  &kp LCA(RIGHT)
+                &none
+            >;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+        };
+    };
+};

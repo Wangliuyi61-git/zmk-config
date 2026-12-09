@@ -1,0 +1,61 @@
+#include "z9e.dtsi"
+
+/ {
+
+    kscan0: kscan0 {
+        compatible = "zmk,kscan-composite";
+        columns = <3>;
+        rows = <4>;
+        wakeup-source;
+
+        // Include the direct GPIO driver...
+        direct_one {
+            kscan = <&kscan1>;
+            row-offset = <0>; // ...and shift it to not overlap
+        };
+
+        // Include the direct driver
+        direct_two {
+            kscan = <&kscan2>;
+            row-offset = <3>;
+        };
+
+    };
+
+    kscan1: kscan1 {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "col2row";
+        wakeup-source;
+
+        col-gpios
+            = <&pro_micro 4 GPIO_ACTIVE_HIGH>
+            , <&pro_micro 5 GPIO_ACTIVE_HIGH>
+            , <&pro_micro 6 GPIO_ACTIVE_HIGH>
+            ;
+
+        row-gpios
+            = <&pro_micro 21 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&pro_micro 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&pro_micro 19 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            ;
+    };
+    kscan2: kscan2 {
+        compatible = "zmk,kscan-gpio-direct";
+        wakeup-source;
+
+        input-gpios
+            = <&pro_micro 0 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>
+            ;
+    };
+};
+
+&physical_layout_z9e {
+    kscan = <&kscan0>;
+};
+
+&encoder0 {
+    a-gpios = <&pro_micro 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+    b-gpios = <&pro_micro 18 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+    status = "okay";
+};
+

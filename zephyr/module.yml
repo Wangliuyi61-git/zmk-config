@@ -1,0 +1,4 @@
+name: zmk-keyboard-z9e
+build:
+  settings:
+    board_root: .
