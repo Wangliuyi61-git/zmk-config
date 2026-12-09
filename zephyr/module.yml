@@ -1,4 +1,5 @@
 name: zmk-keyboard-z9e
 build:
+  cmake: .
   settings:
     board_root: .
